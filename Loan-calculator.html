@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Кредитный калькулятор</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+ background:white;
+ padding:30px;
+ width:380px;
+ border-radius:12px;
+ box-shadow:0 10px 25px rgba(0,0,0,0.2);
+ }
+
+ h1{
+ text-align:center;
+ margin-bottom:20px;
+}
+
+ label{
+ font-weight:bold;
+}
+
+ input{
+ width:100%;
+ padding:10px;
+ margin-top:5px;
+ margin-bottom:15px;
+ border-radius:6px;
+ border:1px solid #ccc;
+ font-size:14px;
+ }
+
+button {
+ width:100%;
+ padding:12px;
+ border:none;
+ background:#007bff;
+ color:white;
+ font-size:16px;
+ border-radius:6px;
+ cursor:pointer;
+ transition:0.3s;
+ }
+
+button:hover{
+  background:#0056b3;
+}
+
+.results{
+ margin-top:20px;
+ background:#f3f3f3;
+ padding:15px;
+ border-radius:8px;
+ }
+
+.results p{
+ margin:8px 0;
+ font-size:16px;
+ }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Кредитный калькулятор</h1>
+
+<label>Сумма кредита (сомони)</label>
+<input type="number" id="amount" placeholder="Например 10000">
+
+<label>Процентная ставка (% годовых)</label>
+<input type="number" id="interest" placeholder="Например 12">
+
+<label>Срок кредита (месяцы)</label>
+<input type="number" id="months" placeholder="Например 24">
+
+<button onclick="calculateCredit()">Рассчитать</button>
+
+<div class="results">
+
+<p>Ежемесячный платеж: <span id="monthly">0</span></p>
+<p>Общая сумма выплат: <span id="total">0</span></p>
+<p>Переплата по кредиту: <span id="overpayment">0</span></p>
+
+</div>
+
+</div>
+
+<script>
+
+function calculateCredit(){
+
+ let amount = parseFloat(document.getElementById("amount").value);
+ let interest = parseFloat(document.getElementById("interest").value);
+ let months = parseFloat(document.getElementById("months").value);
+
+ if(!amount || !interest || !months){
+ alert("Пожалуйста заполните все поля");
+ return;
+ }
+
+ let monthlyRate = interest / 100 / 12;
+
+ let monthlyPayment =
+ (amount * monthlyRate) /
+ (1 - Math.pow(1 + monthlyRate, -months));
+
+ let totalPayment = monthlyPayment * months;
+ let overpayment = totalPayment - amount;
+
+ document.getElementById("monthly").innerText =
+ monthlyPayment.toFixed(2) + " сомони";
+
+ document.getElementById("total").innerText =
+ totalPayment.toFixed(2) + " сомони";
+
+ document.getElementById("overpayment").innerText =
+ overpayment.toFixed(2) + " сомони"; 
+}
+
+</script>
+
+</body>
+</html>
